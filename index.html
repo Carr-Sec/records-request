@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Records Request // ask your city what surveillance tech it bought</title>
+<meta name="description" content="Fill in your city and get a ready-to-send public records request for license plate cameras, facial recognition, drones, gunshot sensors and camera networks. Free, runs in your browser.">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 120 120'%3E%3Crect x='-60' y='-60' width='120' height='120' fill='%23000'/%3E%3Cpolygon points='-24,-44 24,-44 46,0 24,44 -24,44 -46,0' fill='none' stroke='%23fff' stroke-width='9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:1px solid var(--line);background:var(--card);padding:14px 16px;margin-bottom:14px}
+legend{padding:0 6px;font-size:12px;letter-spacing:.14em;color:var(--mid)}
+label.f{display:block;font-size:12.5px;color:#cfcfcf;margin:10px 0 4px}
+label.f small{color:var(--mid)}
+input[type=text],input[type=email],input[type=date],select,textarea.in{width:100%;min-height:42px;background:#000;color:var(--fg);border:1px solid #3a3a3a;padding:8px 10px;font:inherit;font-size:14px}
+input:focus,select:focus,textarea.in:focus{outline:2px solid var(--fg);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:8px 0;cursor:pointer}
+.ck input{margin-top:3px;accent-color:#fff;width:16px;height:16px;flex:none}
+.letter{border:1px solid var(--fg);background:var(--card);padding:16px;white-space:pre-wrap;font-size:13px;line-height:1.6;max-height:720px;overflow:auto}
+.subj{border:1px solid var(--line);background:var(--card);padding:10px 14px;font-size:13px;margin-bottom:8px}
+.subj b{color:var(--mid);font-weight:400}
+.steps{counter-reset:s;list-style:none;display:grid;gap:8px;margin-top:22px}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 46px;border:1px solid var(--line);font-size:13.5px;color:#cfcfcf}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:9px;font-weight:800;color:var(--fg)}
+.sticky{position:sticky;top:12px}
+@media(max-width:900px){.sticky{position:static}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="-60 -60 120 120" aria-hidden="true"><polygon points="-24,-44 24,-44 46,0 24,44 -24,44 -46,0" fill="none" stroke="currentColor" stroke-width="8"/><rect x="-47" y="-4" width="94" height="8" fill="#000"/></svg><b>RECORDS REQUEST</b><span>// by Carr.Sec</span></div>
+  <a class="gh" href="https://github.com/Carr-Sec/records-request">source code</a>
+</header>
+<main>
+  <section class="intro">
+    <h1>Ask your city what surveillance tech it bought.</h1>
+    <p>You have a legal right to see the contracts, rules and usage records for the plate cameras, drones and facial recognition your local police use. Fill this in and you get a request letter written the way records offices expect, ready to email.</p>
+  </section>
+
+  <div class="grid">
+    <form id="form" autocomplete="on" onsubmit="return false">
+      <fieldset><legend>WHO YOU'RE ASKING</legend>
+        <label class="f" for="agency">Agency <small>(usually the police department or sheriff's office)</small></label>
+        <input type="text" id="agency" placeholder="Springfield Police Department">
+        <div class="two">
+          <div><label class="f" for="place">City or county</label><input type="text" id="place" placeholder="Springfield"></div>
+          <div><label class="f" for="state">State</label><select id="state"><option value="">Pick a state</option></select></div>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>WHAT YOU WANT TO KNOW</legend>
+        <div id="topics"></div>
+        <label class="f" for="vendors">Companies to ask about <small>(fills in from what you picked; edit freely)</small></label>
+        <input type="text" id="vendors">
+        <label class="f" for="extra">Anything else <small>(optional, one specific item)</small></label>
+        <textarea class="in" id="extra" rows="2" placeholder="For example: the city council presentation slides about the camera program."></textarea>
+        <div class="two">
+          <div><label class="f" for="from">From</label><input type="date" id="from"></div>
+          <div><label class="f" for="to">To <small>(blank = today)</small></label><input type="date" id="to"></div>
+        </div>
+        <label class="ck"><input type="checkbox" id="fee" checked> Ask them to waive fees (public interest)</label>
+      </fieldset>
+
+      <fieldset><legend>YOUR DETAILS</legend>
+        <p class="sub" style="margin:0">They need a way to send you the records. An email is usually enough. A few states only accept requests from their own residents and may ask for an address.</p>
+        <label class="f" for="name">Name</label><input type="text" id="name" autocomplete="name">
+        <label class="f" for="email">Email</label><input type="email" id="email" autocomplete="email">
+        <label class="f" for="mail">Mailing address <small>(optional)</small></label><input type="text" id="mail" autocomplete="street-address">
+        <p class="sub" style="margin:10px 0 0">None of this is saved or sent anywhere. It only goes into the letter on this page.</p>
+      </fieldset>
+    </form>
+
+    <section class="sticky" aria-live="polite">
+      <h2>Your letter</h2>
+      <div class="subj"><b>Subject:</b> <span id="subject"></span></div>
+      <div class="letter" id="letter"></div>
+      <div class="row">
+        <button class="btn primary" id="copy" style="margin-top:0">Copy letter</button>
+        <a class="btn" id="mailto" href="#">Open in email</a>
+        <button class="btn" id="dl">Download .txt</button>
+        <a class="btn" id="find" href="#" target="_blank" rel="noopener">Find where to send it</a>
+      </div>
+      <ol class="steps">
+        <li>Find the agency's records page or records email. Search "<span id="findq">your city</span> public records request". Many cities have an online portal; you can paste the letter into it.</li>
+        <li>Send it and save a copy with the date. Most states set a deadline to respond, often a few business days to a few weeks.</li>
+        <li>No answer? Reply to your own email and ask for a status update. Denied? Ask which exemption they used. You can often appeal.</li>
+        <li>Share what you get. Contracts and usage numbers are exactly what local reporters and council members need.</li>
+      </ol>
+      <p class="promise">Law name shown: <b id="law">pick a state</b>. This is a template, not legal advice. Your state's rules decide deadlines, fees and exemptions. <a href="https://www.nfoic.org/state-sunshine-laws/" target="_blank" rel="noopener">State-by-state guides (NFOIC)</a> · <a href="https://www.muckrock.com/" target="_blank" rel="noopener">MuckRock</a> can send and track requests for you.</p>
+    </section>
+  </div>
+</main>
+<footer class="foot">Open source (MIT). Made by <a href="https://carrsec.pages.dev">Carr.Sec</a>. Pairs with <a href="https://github.com/Carr-Sec/council-watch">Council Watch</a>, which emails you when these technologies show up on your city's agenda.</footer>
+<script src="lib/letter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
